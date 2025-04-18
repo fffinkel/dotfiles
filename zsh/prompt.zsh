@@ -40,6 +40,11 @@ __prompt () {
 %{$fg[green]%}WORKSPACE=$(echo $WORKSPACE)%{$reset_color%}"
     fi
 
+    if [[ -n $AWS_PROFILE ]] then
+      PROMPT+="
+%{$fg[green]%}AWS_PROFILE=$(echo $AWS_PROFILE)%{$reset_color%}"
+    fi
+
     PROMPT+="
 [%T] %% "
 
