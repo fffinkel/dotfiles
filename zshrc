@@ -38,7 +38,7 @@ fi
 (~/.zsh/repocheck.zsh &) 2>/dev/null
 
 PATH=~/src/github.com/fffinkel/gerber/bin:$PATH
-
-cd ~
-
 export PATH="/opt/homebrew/opt/mysql/bin:$PATH"
+
+eval "$(direnv hook zsh)"
+eval "$(devbox global shellenv)"
