@@ -8,6 +8,7 @@ alias woo='vim -p $(~/src/github.com/fffinkel/gerber/bin/gerber recent)'
 alias jqq="jq -R '. as \$line | try (fromjson) catch \$line'"
 
 # git!
+alias b='git rev-parse --abbrev-ref HEAD'
 alias ga='git add'
 alias gb='git branch'
 alias gci='git commit --verbose'
@@ -18,7 +19,6 @@ alias gdc='git diff --cached'
 alias gf='git fetch origin main'
 alias gfr='git fetch origin main && git rebase origin/main'
 alias grh='git reset HEAD'
-alias gri='git rebase -i'
 alias gggg='git add . && git stash'
 alias gst='git status'
 alias wipush='git commit -am "wip" && git push'
@@ -33,11 +33,30 @@ alias bp='gl origin/main..'
 alias bop='glo origin/main..'
 alias boop='glog origin/main..'
 
+function juicer() {
+  input=$(cat)
+  echo "$input"
+  if [ -z "$1" ]; then
+    line_num=$(echo "$input" | wc -l)
+  else
+    line_num=$1
+  fi
+  first_column=$(echo "$input" | sed -n "${line_num}p" | awk '{print $1}')
+  echo -e "\n\e[37mhere's the juice: $first_column\e[0m"
+  echo -n "$first_column" > ~/.juice
+}
+alias juice='cat ~/.juice'
+
 function git_rebase_branch() {
   head=$(git rev-parse --abbrev-ref HEAD)
   git pull --rebase origin $head
 }
 alias grb=git_rebase_branch
+
+function git_rebase_i() {
+  git rebase -i HEAD~$1
+}
+alias gri=git_rebase_i
 
 function ack_in_vim() {
   vim +"Ack \"$1\" $2"
