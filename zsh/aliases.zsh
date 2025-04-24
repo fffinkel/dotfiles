@@ -80,6 +80,13 @@ function git_regex_delete() {
 }
 alias gbd=git_regex_delete
 
+function git_me_delete() {
+    current_branch=$(git branch --show-current)
+    git checkout origin/main
+    git branch ${2:-\-d} "$current_branch"
+}
+alias gbdme=git_me_delete
+
 function git_regex_checkout() {
   result=$(git branch | grep "$1")
   if [[ $result = *$'\n'* ]]; then
