@@ -34,7 +34,8 @@ alias bop='glo origin/main..'
 alias boop='glog origin/main..'
 
 function juicer() {
-  input=$(cat)
+  input=$(fc -ln -1 | sed '1s/^[[:space:]]*//' | bash)
+  #input=$(cat)
   echo "$input"
   if [ -z "$1" ]; then
     line_num=$(echo "$input" | wc -l)
