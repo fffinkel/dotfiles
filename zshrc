@@ -1,4 +1,3 @@
-
 autoload -Uz compinit
 
 compinit
@@ -42,3 +41,6 @@ export PATH="/opt/homebrew/opt/mysql/bin:$PATH"
 
 eval "$(direnv hook zsh)"
 eval "$(devbox global shellenv)"
+export PATH="/opt/homebrew/opt/postgresql@15/bin:$PATH"
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"

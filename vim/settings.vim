@@ -58,7 +58,7 @@ let tlist_go_settings = 'go;o:TODO‽;t:type;f:function'
 let g:vimwiki_list = [{'path': '~/ziprecruiter/.zr-wiki/mattf/', 'syntax': 'markdown', 'ext': '.page'}]
 
 " golang
-"let g:go_version_warning = 0
+let g:go_version_warning = 0
 let g:go_fmt_command = "gofmt"
 let g:go_auto_sameids = 1
 let g:go_auto_type_info = 1
@@ -85,3 +85,6 @@ let g:ackprg = 'ag --vimgrep'
 " Copilot
 imap <silent><script><expr> <C-e> copilot#Accept("\<CR>")
 let g:copilot_no_tab_map = v:true
+
+" Spelling error highlighting - dark red background with white text for readability
+highlight SpellBad ctermbg=52 ctermfg=white guibg=#5f0000 guifg=#FFFFFF

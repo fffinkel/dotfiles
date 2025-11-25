@@ -1,7 +1,7 @@
 
 alias ls='ls -G'
-alias s='screen -dRR'
-alias sls='screen -ls'
+alias s='tmux new-session -A -s main'
+alias sls='tmux ls'
 alias vi='vim -p'
 alias woo='vim -p $(~/src/github.com/fffinkel/gerber/bin/gerber recent)'
 
@@ -25,6 +25,7 @@ alias wipush='git commit -am "wip" && git push'
 alias bbbb='grb && gfr'
 alias mlem='git diff $(git merge-base origin/main HEAD)..HEAD'
 alias newnew='git fetch origin main && git checkout origin/main'
+alias cccc='git push ; bbbb ; git push ; bp'
 
 alias gl='git log --graph --pretty="format:%h %s"'
 alias glo='git log --graph --stat'
@@ -77,14 +78,22 @@ function git_regex_delete() {
     echo "error, found multiple branches matching \"$1\""
     return 1
   fi
-  git branch ${2:-\-d} $(echo ${result/\*/} | xargs)
+  branch=$(echo ${result/\*/} | sed 's/+//' | xargs)
+
+  # Check if this is a worktree (starts with +)
+  if [[ $result == *"+"* ]]; then
+    echo "Removing worktree for branch: $branch"
+    git worktree remove $branch
+  fi
+
+  git branch ${2:-\-d} $branch
 }
 alias gbd=git_regex_delete
 
 function git_me_delete() {
     current_branch=$(git branch --show-current)
-    git checkout origin/main
-    git branch ${2:-\-d} "$current_branch"
+    git_regex_checkout "$1"
+    git branch -D "$current_branch"
 }
 alias gbdme=git_me_delete
 
@@ -98,6 +107,21 @@ function git_regex_checkout() {
 }
 alias gco=git_regex_checkout
 alias gcom='git checkout origin/main'
+
+function cd_regex_branch() {
+  result=$(git branch | grep "^\s*+" | grep "$1")
+  if [[ -z $result ]]; then
+    echo "error, no worktree branches matching \"$1\""
+    return 1
+  fi
+  if [[ $result = *$'\n'* ]]; then
+    echo "error, found multiple worktree branches matching \"$1\""
+    return 1
+  fi
+  branch=$(echo ${result/+/} | xargs)
+  cd ../$branch
+}
+alias gcow=cd_regex_branch
 
 function edit_conflicts() {
   vim -p $(git status | grep "both modified:" | perl -pe 's/both modified:\s*(.*)$/$1/')
