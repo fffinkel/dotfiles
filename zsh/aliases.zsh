@@ -190,3 +190,21 @@ function k_logs() {
 }
 alias kl=k_logs
 
+function coco() {
+  if [ -t 0 ]; then
+    # No piped input, output the saved file
+    cat /tmp/coco_last_output
+  else
+    # Piped input, process it
+    input=$(cat)
+    if [ -z "$1" ]; then
+      line_num=$(echo "$input" | wc -l)
+    else
+      line_num=$(($1 + 1))  # Convert 0-indexed to 1-indexed
+    fi
+    result=$(echo "$input" | sed -n "${line_num}p" | awk '{print $1}')
+    echo "$result" > /tmp/coco_last_output
+    echo "$result"
+  fi
+}
+
