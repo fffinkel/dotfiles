@@ -207,6 +207,7 @@ function coco() {
     fi
     result=$(echo "$input" | sed -n "${line_num}p" | awk '{print $1}')
     echo "$result" > /tmp/coco_last_output
+    echo -n "$result" | pbcopy
     echo "$result"
   fi
 }
