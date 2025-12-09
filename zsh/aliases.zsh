@@ -151,6 +151,9 @@ alias k=k_namespace
 
 k_set_namespace () {
   export KNAMESPACE=$1
+  if [ -z "$1" ]; then
+    export KUBECONFIG=
+  fi
 }
 alias kns=k_set_namespace
 
