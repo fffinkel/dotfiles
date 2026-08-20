@@ -1,6 +1,12 @@
 autoload -Uz compinit
 
-compinit
+# Full compinit (with compaudit security scan) at most once a day; -C trusts
+# the existing dump and skips the audit, which costs ~1s per shell otherwise.
+if [[ -n ~/.zcompdump(#qN.mh-24) ]]; then
+  compinit -C
+else
+  compinit
+fi
 
 autoload -U edit-command-line
 

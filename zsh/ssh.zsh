@@ -1,7 +1,6 @@
 
 echo
-RUNCOUNT=$(ps -ef | grep "ssh-agent" | grep -v "grep" | wc -l)
-if [ $RUNCOUNT -eq 0 ]; then
+if ! pgrep -qx ssh-agent; then
   echo Starting SSH Agent;
   eval $(ssh-agent -s);
 else
