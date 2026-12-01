@@ -91,10 +91,80 @@ alias gbd=git_regex_delete
 
 function git_me_delete() {
     current_branch=$(git branch --show-current)
-    git_regex_checkout "$1"
+    echo "----> Checking out origin/main"
+    git checkout origin/main
+    echo "----> Deleting branch: $current_branch":w
     git branch -D "$current_branch"
 }
 alias gbdme=git_me_delete
+
+function delete_this_worktree() {
+    local current_branch worktree_dir ticket status_json status_name status_category force=0
+    for arg in "$@"; do
+        case "$arg" in
+            -f|--force) force=1 ;;
+            *) echo "Usage: delete_this_worktree [-f|--force]" >&2; return 1 ;;
+        esac
+    done
+    current_branch=$(git branch --show-current)
+    worktree_dir=$(basename "$(git rev-parse --show-toplevel)")
+    echo "----> Current branch/worktree: $current_branch"
+
+    if [[ "$current_branch" != "$worktree_dir" ]]; then
+        echo "----> Branch '$current_branch' does not match worktree directory '$worktree_dir'" >&2
+        return 1
+    fi
+
+    ticket=$(echo "$current_branch" | grep -oE '[A-Z][A-Z0-9]+-[0-9]+' | head -1)
+    if [[ -z "$ticket" ]]; then
+        echo "----> No Jira ticket in branch name '$current_branch'; skipping Jira check"
+    else
+        echo "----> Checking Jira ticket: $ticket"
+        status_json=$(curl -sf \
+            -u "${JIRA_EMAIL:-mattf@ziprecruiter.com}:$(tr -d '\n' < ~/.jira_api_token)" \
+            "${JIRA_URL:-https://ziprecruiter.atlassian.net}/rest/api/3/issue/$ticket?fields=status")
+        if [[ $? -ne 0 || -z "$status_json" ]]; then
+            echo "----> Could not fetch $ticket from Jira" >&2
+            if [[ $force -eq 1 ]]; then
+                echo "----> --force given; continuing anyway"
+            else
+                return 1
+            fi
+        else
+            status_name=$(echo "$status_json" | jq -r '.fields.status.name')
+            status_category=$(echo "$status_json" | jq -r '.fields.status.statusCategory.key')
+            if [[ "$status_category" != "done" ]]; then
+                echo "----> $ticket is not closed (status: $status_name)" >&2
+                if [[ $force -eq 1 ]]; then
+                    echo "----> --force given; deleting anyway"
+                else
+                    return 1
+                fi
+            fi
+        fi
+    fi
+
+    if [[ -n "$(git status --porcelain)" ]]; then
+        echo "----> Worktree has uncommitted or untracked files:" >&2
+        git status --short >&2
+        return 1
+    fi
+
+    z
+    echo "----> Deleting worktree for branch: $current_branch"
+    git worktree remove "$current_branch"
+    echo "----> Deleting branch: $current_branch"
+    git branch -d "$current_branch"
+}
+alias byee=delete_this_worktree
+
+function add_new_worktree {
+  gnb $1
+  git checkout origin/main
+  git worktree add ../$1
+  cd ../$1
+}
+alias hyee=add_new_worktree
 
 function git_regex_checkout() {
   result=$(git branch | grep "$1")
