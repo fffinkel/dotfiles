@@ -280,3 +280,10 @@ function coco() {
   fi
 }
 
+function git_check_out_but_not_really() {
+  git fetch origin $1
+  git checkout origin/$1
+  git checkout -b $1
+}
+alias gcoo=git_check_out_but_not_really
+
