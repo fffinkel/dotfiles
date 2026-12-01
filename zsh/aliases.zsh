@@ -25,7 +25,6 @@ alias wipush='git commit -am "wip" && git push'
 alias bbbb='grb && gfr'
 alias mlem='git diff $(git merge-base origin/main HEAD)..HEAD'
 alias newnew='git fetch origin main && git checkout origin/main'
-alias cccc='git push ; bbbb ; git push ; bp'
 
 alias gl='git log --graph --pretty="format:%h %s"'
 alias glo='git log --graph --stat'
