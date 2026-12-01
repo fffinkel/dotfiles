@@ -25,7 +25,6 @@ au BufWritePost ~/.zshrc :!source ~/.zshrc
 source ~/.vim/plugins.vim
 source ~/.vim/settings.vim
 source ~/.vim/mappings.vim
-source ~/.simplenoterc
 
 set completeopt+=longest,noselect,menuone,preview
 

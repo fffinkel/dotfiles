@@ -36,8 +36,5 @@ Plugin 'github/copilot.vim'
 " cue
 Plugin 'jjo/vim-cue'
 
-" Simplenote
-Plugin 'simplenote-vim/simplenote.vim'
-
 call vundle#end()
 filetype on
