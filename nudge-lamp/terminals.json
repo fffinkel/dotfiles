@@ -1,0 +1,9 @@
+[
+  {
+    "name": "tmux",
+    "env": "TMUX_PANE",
+    "app": "com.googlecode.iterm2",
+    "reveal": ["tmux", "select-window", "-t", "{env:TMUX_PANE}", ";", "select-pane", "-t", "{env:TMUX_PANE}", ";", "switch-client", "-t", "{env:TMUX_PANE}"],
+    "focus": ["/bin/sh", "-c", "[ \"$(/opt/homebrew/bin/tmux display-message -p -t \"$TMUX_PANE\" '#{pane_active}#{window_active}#{?session_attached,1,0}')\" = 111 ]"]
+  }
+]

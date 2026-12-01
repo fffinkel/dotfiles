@@ -10,10 +10,13 @@ clean:
 	-rm ~/.vimrc
 	-rm ~/.zsh
 	-rm ~/.zshrc
+	-rm ~/.config/nudge-lamp/terminals.json
 
 install: clean
 	git -C $(DIR) submodule init
 	git -C $(DIR) submodule update
+	mkdir -p ~/.config/nudge-lamp
+	ln -s $(DIR)/nudge-lamp/terminals.json ~/.config/nudge-lamp/terminals.json
 	ln -s $(DIR)/ackrc ~/.ackrc
 	ln -s $(DIR)/ctags ~/.ctags
 	ln -s $(DIR)/gitconfig ~/.gitconfig
