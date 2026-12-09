@@ -8,15 +8,12 @@ PREFIX_FILE="/tmp/.prompt_prefix"
 
 __prompt () {
 
-  # Static parts (gerber call, git repo check) rebuild only on dir change.
+  # Static parts (gerber call) rebuild only on dir change.
   if [[ $__CURRENT_DIR_CACHE != $PWD ]] then
     __CURRENT_DIR_CACHE=$PWD
 
     PROMPT="
 %{$fg[yellow]%}%n%{$reset_color%} at %{$fg[yellow]%}%m%{$reset_color%} in %{$fg[yellow]%}%~%{$reset_color%}"
-
-    # IN_A_REPO_BABY=`git rev-parse --is-inside-work-tree 2>/dev/null`
-    # [ $IN_A_REPO_BABY ] && PROMPT+=' on%{$fg[yellow]%}`git_super_status`%{$reset_color%}'
 
     # Expanded at render time via PROMPT_SUBST; rebuilt below every precmd.
     PROMPT+='${__PROMPT_DYNAMIC}'
