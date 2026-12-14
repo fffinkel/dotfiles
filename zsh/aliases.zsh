@@ -121,7 +121,7 @@ function delete_this_worktree() {
     else
         echo "----> Checking Jira ticket: $ticket"
         status_json=$(curl -sf \
-            -u "${JIRA_EMAIL:-mattf@ziprecruiter.com}:$(tr -d '\n' < ~/.jira_api_token)" \
+            -u "${JIRA_EMAIL:-mattf@ziprecruiter.com}:$(op read op://Employee/jira/credential)" \
             "${JIRA_URL:-https://ziprecruiter.atlassian.net}/rest/api/3/issue/$ticket?fields=status")
         if [[ $? -ne 0 || -z "$status_json" ]]; then
             echo "----> Could not fetch $ticket from Jira" >&2
