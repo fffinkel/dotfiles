@@ -11,6 +11,7 @@ clean:
 	-rm ~/.tmux-insert-window.sh
 	-rm ~/.config/git/ignore
 	-rm ~/.config/nudge-lamp/terminals.json
+	-rm ~/.claude/CLAUDE.md
 	-defaults delete com.googlecode.iterm2 PrefsCustomFolder
 	-defaults delete com.googlecode.iterm2 LoadPrefsFromCustomFolder
 
@@ -26,6 +27,8 @@ install: clean
 	ln -s $(DIR)/vimrc ~/.vimrc
 	ln -s $(DIR)/zsh/ ~/.zsh
 	ln -s $(DIR)/zshrc ~/.zshrc
+	mkdir -p ~/.claude
+	ln -s $(DIR)/agents/AGENTS.md ~/.claude/CLAUDE.md
 	defaults write com.googlecode.iterm2 PrefsCustomFolder -string $(DIR)/iterm
 	defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
 	vim +BundleInstall +qall
