@@ -12,6 +12,8 @@ clean:
 	-rm ~/.config/git/ignore
 	-rm ~/.config/nudge-lamp/terminals.json
 	-rm ~/.claude/CLAUDE.md
+	-rm ~/.claude/settings.json
+	-rm ~/.claude/hooks
 	-defaults delete com.googlecode.iterm2 PrefsCustomFolder
 	-defaults delete com.googlecode.iterm2 LoadPrefsFromCustomFolder
 
@@ -29,6 +31,8 @@ install: clean
 	ln -s $(DIR)/zshrc ~/.zshrc
 	mkdir -p ~/.claude
 	ln -s $(DIR)/agents/AGENTS.md ~/.claude/CLAUDE.md
+	ln -s $(DIR)/claude/settings.json ~/.claude/settings.json
+	ln -s $(DIR)/claude/hooks/ ~/.claude/hooks
 	defaults write com.googlecode.iterm2 PrefsCustomFolder -string $(DIR)/iterm
 	defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
 	vim +BundleInstall +qall

@@ -287,3 +287,12 @@ function git_check_out_but_not_really() {
 }
 alias gcoo=git_check_out_but_not_really
 
+
+# Resume the saved Claude session in this folder, if there is one.
+claude() {
+  if [[ -f .claude.resume.txt ]]; then
+    command claude --resume "$(cat .claude.resume.txt)" "$@"
+  else
+    command claude "$@"
+  fi
+}
