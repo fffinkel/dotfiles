@@ -14,6 +14,8 @@ clean:
 	-rm ~/.claude/CLAUDE.md
 	-rm ~/.claude/settings.json
 	-rm ~/.claude/hooks
+	-rm ~/.claude/skills/calendar-timestamps
+	-rm ~/.claude/skills/meeting-notes
 	-defaults delete com.googlecode.iterm2 PrefsCustomFolder
 	-defaults delete com.googlecode.iterm2 LoadPrefsFromCustomFolder
 
@@ -33,6 +35,9 @@ install: clean
 	ln -s $(DIR)/agents/AGENTS.md ~/.claude/CLAUDE.md
 	ln -s $(DIR)/claude/settings.json ~/.claude/settings.json
 	ln -s $(DIR)/claude/hooks/ ~/.claude/hooks
+	mkdir -p ~/.claude/skills
+	ln -s $(DIR)/claude/skills/calendar-timestamps ~/.claude/skills/calendar-timestamps
+	ln -s $(DIR)/claude/skills/meeting-notes ~/.claude/skills/meeting-notes
 	defaults write com.googlecode.iterm2 PrefsCustomFolder -string $(DIR)/iterm
 	defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
 	vim +BundleInstall +qall
