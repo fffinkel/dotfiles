@@ -26,9 +26,9 @@ source ~/.zsh/exports.zsh
 source ~/.zsh/greeting.zsh
 source ~/.zsh/ssh.zsh
 
-ZIPRC=$HOME/.ziprc
-if [ -f $ZIPRC ]; then
- source $ZIPRC
+WORKRC=$HOME/.zshrc.work
+if [ -f $WORKRC ]; then
+ source $WORKRC
 fi
 
 if [ -z $STY ]; then
