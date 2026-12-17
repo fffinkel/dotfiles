@@ -36,3 +36,9 @@
 [credential "https://github.com"]
 	helper = 
 	helper = !gh auth git-credential
+[includeIf "gitdir:~/src/github.com/ZR*/"]
+	path = ~/.gitconfig.work
+[includeIf "gitdir:~/src/github.com/ZipRecruiter*/"]
+	path = ~/.gitconfig.work
+[includeIf "gitdir:~/src/github.com/fffinkel/dotfiles-work/"]
+	path = ~/.gitconfig.work
