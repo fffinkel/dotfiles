@@ -152,9 +152,10 @@ function delete_this_worktree() {
 
     z
     echo "----> Deleting worktree for branch: $current_branch"
-    git worktree remove "$current_branch"
+    git worktree remove "$current_branch" || return 1
     echo "----> Deleting branch: $current_branch"
-    git branch -d "$current_branch"
+    git branch -d "$current_branch" || return 1
+    exit
 }
 alias byee=delete_this_worktree
 
