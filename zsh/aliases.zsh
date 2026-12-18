@@ -93,7 +93,7 @@ function git_me_delete() {
     current_branch=$(git branch --show-current)
     echo "----> Checking out origin/main"
     git checkout origin/main
-    echo "----> Deleting branch: $current_branch":w
+    echo "----> Deleting branch: $current_branch"
     git branch -D "$current_branch"
 }
 alias gbdme=git_me_delete
