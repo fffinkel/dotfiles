@@ -166,6 +166,20 @@ function add_new_worktree {
 }
 alias hyee=add_new_worktree
 
+function worktree_and_claude {
+  local prompt="$*"
+  local slug="${prompt// /-}"
+  slug="${slug//[^a-zA-Z0-9-]/}"
+  if (( ${#slug} > 60 )); then
+    slug="${slug[1,61]}"
+    slug="${slug%-*}"
+    slug="${slug[1,60]}"
+  fi
+  while [[ $slug == *- ]]; do slug="${slug%-}"; done
+  add_new_worktree "mattf.$slug" && claude "$prompt"
+}
+alias bananas='noglob worktree_and_claude'
+
 function git_regex_checkout() {
   result=$(git branch | grep "$1")
   if [[ $result = *$'\n'* ]]; then
