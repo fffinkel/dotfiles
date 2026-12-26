@@ -3,6 +3,7 @@ DIR:=$(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))
 clean:
 	-rm ~/.gitconfig
 	-rm ~/.ssh/rc
+	-rm ~/.ssh/config.d
 	-rm ~/.vim
 	-rm ~/.vimrc
 	-rm ~/.zsh
@@ -25,6 +26,7 @@ install: clean
 	ln -s $(DIR)/nudge-lamp/terminals.json ~/.config/nudge-lamp/terminals.json
 	ln -s $(DIR)/gitconfig ~/.gitconfig
 	ln -s $(DIR)/sshrc ~/.ssh/rc
+	ln -s $(DIR)/ssh/config.d/ ~/.ssh/config.d
 	ln -s $(DIR)/vim/ ~/.vim
 	ln -s $(DIR)/vimrc ~/.vimrc
 	ln -s $(DIR)/zsh/ ~/.zsh
