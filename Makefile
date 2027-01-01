@@ -15,12 +15,15 @@ clean:
 	-rm ~/.claude/CLAUDE.md
 	-rm ~/.claude/settings.json
 	-rm ~/.claude/hooks
+ifeq ($(shell uname),Darwin)
 	-defaults delete com.googlecode.iterm2 PrefsCustomFolder
 	-defaults delete com.googlecode.iterm2 LoadPrefsFromCustomFolder
+endif
 
 install: clean
 	ln -s $(DIR)/tmux.conf ~/.tmux.conf
 	ln -s $(DIR)/tmux-insert-window.sh ~/.tmux-insert-window.sh
+	mkdir -p ~/.config/git ~/.ssh
 	ln -s $(DIR)/gitignore ~/.config/git/ignore
 	mkdir -p ~/.config/nudge-lamp
 	ln -s $(DIR)/nudge-lamp/terminals.json ~/.config/nudge-lamp/terminals.json
@@ -35,7 +38,9 @@ install: clean
 	ln -s $(DIR)/agents/AGENTS.md ~/.claude/CLAUDE.md
 	ln -s $(DIR)/claude/settings.json ~/.claude/settings.json
 	ln -s $(DIR)/claude/hooks/ ~/.claude/hooks
+ifeq ($(shell uname),Darwin)
 	defaults write com.googlecode.iterm2 PrefsCustomFolder -string $(DIR)/iterm
 	defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
+endif
 	vim +BundleInstall +qall
 	vim +GoInstallBinaries +qall
