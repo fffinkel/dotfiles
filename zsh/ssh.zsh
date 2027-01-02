@@ -1,6 +1,6 @@
 
 echo
-if ! pgrep -qx ssh-agent; then
+if ! pgrep -x ssh-agent >/dev/null; then
   echo Starting SSH Agent;
   eval $(ssh-agent -s);
 else
